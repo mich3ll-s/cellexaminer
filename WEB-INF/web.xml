@@ -1,0 +1,51 @@
+<web-app xmlns="http://java.sun.com/xml/ns/javaee" version="3.0">
+
+  <servlet>
+    <servlet-name>FormServlet</servlet-name>
+    <servlet-class>servlets.FormServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>FormServlet</servlet-name>
+    <url-pattern>/form</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>RegistroServlet</servlet-name>
+    <servlet-class>servlets.RegistroServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>RegistroServlet</servlet-name>
+    <url-pattern>/RegistroServlet</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>EliminarEstudianteServlet</servlet-name>
+    <servlet-class>servlets.EliminarEstudianteServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>EliminarEstudianteServlet</servlet-name>
+    <url-pattern>/EliminarEstudianteServlet</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>ListarEstudiantesServlet</servlet-name>
+    <servlet-class>servlets.ListarEstudiantesServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>ListarEstudiantesServlet</servlet-name>
+    <url-pattern>/ListarEstudiantesServlet</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>ResultadoServlet</servlet-name>
+    <servlet-class>servlets.ResultadoServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>ResultadoServlet</servlet-name>
+    <url-pattern>/resultado</url-pattern>
+  </servlet-mapping>
+
+  <welcome-file-list>
+    <welcome-file>formulario.html</welcome-file>
+  </welcome-file-list>
+</web-app>

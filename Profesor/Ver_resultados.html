@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ver Resultados</title>
+  <link rel="stylesheet" href="style_resultados.css">
+</head>
+<body>
+
+  <header class="encabezado-azul">
+    <h1>Resultados de Exámenes</h1>
+    <p>Consulta de calificaciones y retroalimentación</p>
+  </header>
+
+  <div class="contenedor-tabla">
+    <table>
+      <thead>
+        <tr>
+          <th>ID Estudiante</th>
+          <th>Nombre</th>
+          <th>Examen</th>
+          <th>Calificación</th>
+          <th>Retroalimentación</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Ejemplo de fila -->
+        <tr>
+          <td>001</td>
+          <td>Laura Gómez</td>
+          <td>Evaluación Matemáticas</td>
+          <td>85</td>
+          <td>Buen trabajo, mejorar en fracciones.</td>
+          <td>
+            <button class="editar">✏️ Editar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="volver">
+      <a href="panel_profesor.html" class="boton volver-btn">← Volver al Panel</a>
+    </div>
+  </div>
+
+  <!-- Modal para editar retroalimentación -->
+  <div id="modalEditar" class="modal" style="display: none;">
+    <div class="modal-contenido">
+      <span class="cerrar" onclick="cerrarModal()">&times;</span>
+      <h2>Editar Resultado</h2>
+      <form id="formEditarResultado">
+        <label for="notaEditar">Calificación:</label>
+        <input type="text" id="notaEditar" required>
+
+        <label for="comentarioEditar">Retroalimentación:</label>
+        <textarea id="comentarioEditar" required></textarea>
+
+        <button type="submit" class="boton verde">Guardar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    let filaActual = null;
+
+    // Abrir modal al hacer clic en "Editar"
+    document.querySelectorAll('.editar').forEach(boton => {
+      boton.addEventListener('click', function () {
+        filaActual = this.closest('tr');
+        const nota = filaActual.cells[3].innerText;
+        const comentario = filaActual.cells[4].innerText;
+
+        document.getElementById('notaEditar').value = nota;
+        document.getElementById('comentarioEditar').value = comentario;
+
+        document.getElementById('modalEditar').style.display = 'flex';
+      });
+    });
+
+    // Guardar cambios
+    document.getElementById('formEditarResultado').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const nuevaNota = document.getElementById('notaEditar').value;
+      const nuevoComentario = document.getElementById('comentarioEditar').value;
+
+      filaActual.cells[3].innerText = nuevaNota;
+      filaActual.cells[4].innerText = nuevoComentario;
+
+      document.getElementById('modalEditar').style.display = 'none';
+      alert('Resultado actualizado visualmente.');
+    });
+
+    function cerrarModal() {
+      document.getElementById('modalEditar').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

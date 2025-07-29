@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ver / Editar Exámenes</title>
+  <link rel="stylesheet" href="stylee.css">
+</head>
+<body>
+
+  <header class="encabezado-azul">
+    <h1>Gestión de Exámenes</h1>
+    <p>Consulta, edita o elimina exámenes existentes</p>
+  </header>
+
+  <div class="contenedor-tabla">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre del Examen</th>
+          <th>Grado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Evaluación Matemáticas - Parcial 1</td>
+          <td>Sexto</td>
+          <td>
+            <button class="editar">✏️ Editar</button>
+            <button class="eliminar">🗑️ Eliminar</button>
+          </td>
+        </tr>
+        <!-- Más filas aquí -->
+      </tbody>
+    </table>
+<!-- Modal de Edición -->
+<div id="modalEditar" class="modal">
+  <div class="modal-contenido">
+    <span class="cerrar" onclick="cerrarModal()">&times;</span>
+    <h2>Editar Examen</h2>
+
+    <form id="formEditar">
+      <div class="form-grupo">
+        <label for="nombreEditar">Nombre del Examen</label>
+        <input type="text" id="nombreEditar" required>
+      </div>
+
+      <div class="form-grupo">
+        <label for="gradoEditar">Grado</label>
+        <select id="gradoEditar" required>
+          <option value="Sexto">Sexto</option>
+          <option value="Septimo">Séptimo</option>
+          <option value="Octavo">Octavo</option>
+        </select>
+      </div>
+
+      <input type="hidden" id="idEditar">
+
+      <button type="submit" class="boton verde">Guardar Cambios</button>
+      <button type="button" class="boton rojo" onclick="eliminarExamen()">Eliminar Examen</button>
+
+    </form>
+  </div>
+</div>
+
+  </div>
+</div>
+
+    <div class="volver">
+      <a href="panel_profesor.html" class="boton volver-btn">← Volver al Panel</a>
+    </div>
+  </div>
+<script>
+  function abrirModal(id, nombre, grado) {
+    document.getElementById("modalEditar").style.display = "block";
+    document.getElementById("idEditar").value = id;
+    document.getElementById("nombreEditar").value = nombre;
+    document.getElementById("gradoEditar").value = grado;
+  }
+
+  function cerrarModal() {
+    document.getElementById("modalEditar").style.display = "none";
+  }
+
+  // Activar botones "Editar"
+  document.querySelectorAll('.editar').forEach(boton => {
+    boton.addEventListener('click', function(e) {
+      e.preventDefault(); // evitar que se envíe el formulario
+      const fila = this.closest('tr');
+      const id = fila.cells[0].innerText;
+      const nombre = fila.cells[1].innerText;
+      const grado = fila.cells[2].innerText;
+      abrirModal(id, nombre, grado);
+    });
+  });
+
+  // Guardar cambios del formulario
+  document.getElementById("formEditar").addEventListener("submit", function(e) {
+    e.preventDefault();
+    alert("Cambios guardados (aquí irá lógica de base de datos)");
+    cerrarModal();
+  });
+</script>
+
+<script>
+  // Simulación de base de datos (puedes ignorar si conectas a backend)
+  let examenActualId = null;
+
+  function abrirModal(id, nombre, grado) {
+    document.getElementById("modalEditar").style.display = "block";
+    document.getElementById("idEditar").value = id;
+    document.getElementById("nombreEditar").value = nombre;
+    document.getElementById("gradoEditar").value = grado;
+    examenActualId = parseInt(id); // guardar el ID para luego eliminarlo
+  }
+
+  function cerrarModal() {
+    document.getElementById("modalEditar").style.display = "none";
+    examenActualId = null;
+  }
+
+  // Activar botones "Editar"
+  document.querySelectorAll('.editar').forEach(boton => {
+    boton.addEventListener('click', function (e) {
+      e.preventDefault();
+      const fila = this.closest('tr');
+      const id = fila.cells[0].innerText;
+      const nombre = fila.cells[1].innerText;
+      const grado = fila.cells[2].innerText;
+      abrirModal(id, nombre, grado);
+    });
+  });
+
+  // Guardar cambios del formulario
+  document.getElementById("formEditar").addEventListener("submit", function (e) {
+    e.preventDefault();
+    alert("Cambios guardados correctamente (simulado)");
+    cerrarModal();
+  });
+
+  // ✅ Eliminar examen
+  function eliminarExamen() {
+    if (examenActualId === null) {
+      alert("Error: no se ha seleccionado ningún examen.");
+      return;
+    }
+
+    if (confirm("¿Estás segura de que deseas eliminar este examen?")) {
+      // Quita la fila directamente de la tabla
+      const filas = document.querySelectorAll("tbody tr");
+      filas.forEach(fila => {
+        if (parseInt(fila.cells[0].innerText) === examenActualId) {
+          fila.remove();
+        }
+      });
+
+      alert("Examen eliminado correctamente");
+      cerrarModal();
+    }
+  }
+</script>
+
+
+</body>
+</html>
