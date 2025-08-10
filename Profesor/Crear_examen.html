@@ -5,6 +5,95 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Crear Examen - CellExaminer</title>
   <link rel="stylesheet" href="style_profesor.css">
+  <style>
+    /* Estilos extra para el formulario */
+    header {
+      background: linear-gradient(180deg, var(--header), #324e57);
+      color: var(--white);
+      text-align: center;
+      padding: 25px;
+      border-radius: 0 0 var(--radius) var(--radius);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    header p {
+      margin: 8px 0 0;
+      opacity: 0.9;
+    }
+
+    .formulario-contenedor {
+      background: var(--white);
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 25px;
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+    }
+
+    .form-grupo {
+      margin-bottom: 18px;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: var(--radius);
+      font-size: 15px;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #ddd;
+      margin: 20px 0;
+    }
+
+    .bloque-pregunta {
+      padding: 15px;
+      background: #f9f9f9;
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+    }
+
+    /* Botones horizontales */
+    .boton-panel {
+      display: flex;
+      gap: var(--gap);
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .boton {
+      border: none;
+      padding: 12px 20px;
+      border-radius: var(--radius);
+      color: var(--white);
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      transition: 0.2s ease;
+    }
+
+    .verde { background: linear-gradient(180deg, #27ae60, #219150); }
+    .azul { background: linear-gradient(180deg, var(--accent), var(--accent-dark)); }
+    .rojo { background: linear-gradient(180deg, var(--danger), #d44132); }
+
+    .boton:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+  </style>
 </head>
 <body>
 
@@ -14,88 +103,79 @@
   </header>
 
   <main class="formulario-contenedor">
-   <form action="RegistrarExamenServlet" method="POST" id="formulario-examen">
-  <div class="form-grupo">
-    <label for="nombre_examen">Nombre del Examen</label>
-    <input type="text" id="nombre_examen" name="nombre_examen" placeholder="Ej: Evaluación Matemáticas - Parcial 1" required>
-  </div>
-
-  <div class="form-grupo">
-    <label for="grado">Grado</label>
-    <select id="grado" name="grado" required>
-      <option value="">Seleccione grado</option>
-      <option value="Sexto">Sexto</option>
-      <option value="Séptimo">Séptimo</option>
-      <option value="Octavo">Octavo</option>
-    </select>
-  </div>
-
-  <hr>
-
-  <div id="preguntas-container">
-    <!-- Pregunta inicial -->
-    <div class="bloque-pregunta">
+    <form action="RegistrarExamenServlet" method="POST" id="formulario-examen">
       <div class="form-grupo">
-        <label>Pregunta</label>
-        <input type="text" name="pregunta[]" placeholder="Ej: ¿Cuál es la capital de Francia?" required>
+        <label for="nombre_examen">Nombre del Examen</label>
+        <input type="text" id="nombre_examen" name="nombre_examen" placeholder="Ej: Evaluación Matemáticas - Parcial 1" required>
       </div>
 
       <div class="form-grupo">
-        <label>Opciones</label>
-        <input type="text" name="opcion1[]" placeholder="Opción 1" required>
-        <input type="text" name="opcion2[]" placeholder="Opción 2" required>
-        <input type="text" name="opcion3[]" placeholder="Opción 3" required>
-        <input type="text" name="opcion4[]" placeholder="Opción 4" required>
+        <label for="grado">Grado</label>
+        <select id="grado" name="grado" required>
+          <option value="">Seleccione grado</option>
+          <option value="Sexto">Sexto</option>
+          <option value="Séptimo">Séptimo</option>
+          <option value="Octavo">Octavo</option>
+        </select>
       </div>
 
-      <div class="form-grupo">
-        <label>Respuesta Correcta</label>
-        <input type="text" name="respuesta[]" placeholder="Ej: París" required>
-      </div>
       <hr>
-    </div>
-  </div>
-  
-<!-- Contenedor de botones alineados -->
-<div class="boton-panel">
-  <button type="button" onclick="agregarPregunta()" class="boton verde">➕ Añadir otra pregunta</button>
-  <input type="submit" value="Registrar Examen" class="boton azul">
-  <a href="panel_profesor.html" class="boton rojo">← Volver al Panel</a>
-</div>
 
+      <div id="preguntas-container">
+        <div class="bloque-pregunta">
+          <div class="form-grupo">
+            <label>Pregunta</label>
+            <input type="text" name="pregunta[]" placeholder="Ej: ¿Cuál es la capital de Francia?" required>
+          </div>
 
-    
+          <div class="form-grupo">
+            <label>Opciones</label>
+            <input type="text" name="opcion1[]" placeholder="Opción 1" required>
+            <input type="text" name="opcion2[]" placeholder="Opción 2" required>
+            <input type="text" name="opcion3[]" placeholder="Opción 3" required>
+            <input type="text" name="opcion4[]" placeholder="Opción 4" required>
+          </div>
+
+          <div class="form-grupo">
+            <label>Respuesta Correcta</label>
+            <input type="text" name="respuesta[]" placeholder="Ej: París" required>
+          </div>
+        </div>
+      </div>
+
+      <div class="boton-panel">
+        <button type="button" onclick="agregarPregunta()" class="boton verde">➕ Añadir otra pregunta</button>
+        <input type="submit" value="Registrar Examen" class="boton azul">
+        <a href="panel_profesor.html" class="boton rojo">← Volver al Panel</a>
+      </div>
+    </form>
+  </main>
 
   <script>
-  function agregarPregunta() {
-    const container = document.getElementById("preguntas-container");
-
-    const bloque = document.createElement("div");
-    bloque.classList.add("bloque-pregunta");
-    bloque.innerHTML = `
-      <div class="form-grupo">
-        <label>Pregunta</label>
-        <input type="text" name="pregunta[]" placeholder="Ej: ¿Cuál es la capital de Francia?" required>
-      </div>
-
-      <div class="form-grupo">
-        <label>Opciones</label>
-        <input type="text" name="opcion1[]" placeholder="Opción 1" required>
-        <input type="text" name="opcion2[]" placeholder="Opción 2" required>
-        <input type="text" name="opcion3[]" placeholder="Opción 3" required>
-        <input type="text" name="opcion4[]" placeholder="Opción 4" required>
-      </div>
-
-      <div class="form-grupo">
-        <label>Respuesta Correcta</label>
-        <input type="text" name="respuesta[]" placeholder="Ej: París" required>
-      </div>
-      <hr>
-    `;
-
-    container.appendChild(bloque);
-  }
-</script>
+    function agregarPregunta() {
+      const container = document.getElementById("preguntas-container");
+      const bloque = document.createElement("div");
+      bloque.classList.add("bloque-pregunta");
+      bloque.innerHTML = `
+        <div class="form-grupo">
+          <label>Pregunta</label>
+          <input type="text" name="pregunta[]" placeholder="Ej: ¿Cuál es la capital de Francia?" required>
+        </div>
+        <div class="form-grupo">
+          <label>Opciones</label>
+          <input type="text" name="opcion1[]" placeholder="Opción 1" required>
+          <input type="text" name="opcion2[]" placeholder="Opción 2" required>
+          <input type="text" name="opcion3[]" placeholder="Opción 3" required>
+          <input type="text" name="opcion4[]" placeholder="Opción 4" required>
+        </div>
+        <div class="form-grupo">
+          <label>Respuesta Correcta</label>
+          <input type="text" name="respuesta[]" placeholder="Ej: París" required>
+        </div>
+      `;
+      container.appendChild(bloque);
+    }
+  </script>
 
 </body>
 </html>

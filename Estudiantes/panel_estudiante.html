@@ -7,55 +7,69 @@
 </head>
 <body>
 
-  <header class="encabezado-azul">
-    <h1>Bienvenido, Estudiante</h1>
-    <p>Consulta tu información, exámenes asignados y resultados</p>
+  <header class="site-header">
+    <div class="container">
+      <h1>Panel del estudiante</h1>
+      <p class="subtitle">Bienvenido</p>
+    </div>
   </header>
 
-  <div class="contenedor-principal">
+  <main class="container">
+    <section class="panel-botones" aria-label="Panel de acciones del profesor">
+  <main class="container">
+    <section class="panel-botones" aria-label="Panel de acciones del profesor">
+      <!-- Botón 1 -->
+      <a href="informacion.html" class="boton boton-azul" aria-label="Información">
+        <span class="btn-media" aria-hidden="true">
+          <!-- SVG: documento -->
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="3" width="12" height="18" rx="2" fill="#ffffff" />
+            <path d="M16 3v5h5" stroke="#2a9df4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7 8h6M7 12h6M7 16h6" stroke="#2a9df4" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="btn-text">Ver informacion</span>
+      </a>
 
-    <!-- Información personal -->
-    <section class="seccion">
-      <h2>📋 Tu Información</h2>
-      <p><strong>Nombre:</strong> Laura Gómez</p>
-      <p><strong>Documento:</strong> 001</p>
-      <p><strong>Grado:</strong> Sexto</p>
-    </section>
+      
+      <!-- Botón 2 -->
+      <a href="Examenes.html" class="boton boton-azul" aria-label="Examenes">
+        <span class="btn-media" aria-hidden="true">
+          <!-- SVG: libro -->
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H19" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 6v13a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2V6" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="btn-text">Examenes</span>
+      </a>
 
-    <!-- Exámenes disponibles -->
-    <section class="seccion">
-      <h2>📝 Exámenes Disponibles</h2>
-      <ul>
-        <li>Evaluación Matemáticas - <a href="desarrollar_examen.html">Iniciar</a></li>
-        <li>Prueba Ciencias Naturales - <a href="#">Iniciar</a></li>
-      </ul>
-    </section>
+<!-- Botón 3 -->
+      <a href="Resultados.html" class="boton boton-azul" aria-label="Ver resultados">
+        <span class="btn-media" aria-hidden="true">
+          <!-- SVG: gráfica -->
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="3" height="16" rx="1" fill="#ffffff"/>
+            <rect x="10.5" y="9" width="3" height="11" rx="1" fill="#ffffff"/>
+            <rect x="17" y="13" width="3" height="7" rx="1" fill="#ffffff"/>
+          </svg>
+        </span>
+        <span class="btn-text">Ver Resultados</span>
+      </a>
 
-    <!-- Resultados -->
-    <section class="seccion">
-      <h2>📊 Resultados</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Examen</th>
-            <th>Calificación</th>
-            <th>Retroalimentación</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Evaluación Matemáticas</td>
-            <td>85</td>
-            <td>Buen trabajo, sigue practicando fracciones.</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <div class="volver">
-      <a href="http://127.0.0.1:5500/Pagin.html" class="boton volver-btn">← Cerrar Sesión</a>
-    </div>
-
+      <!-- Botón 4 -->
+      <a href="http://127.0.0.1:5500/web/Pagin.html" class="boton boton-rojo" aria-label="Cerrar sesión">
+        <span class="btn-media" aria-hidden="true">
+          <!-- SVG: salida/puerta -->
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="4" width="12" height="16" rx="2" stroke="#fff" stroke-width="1.2" fill="#fff"/>
+            <path d="M21 12H11" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 9l3 3-3 3" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="btn-text">Cerrar Sesión</span>
+      </a>
+    
   </div>
 
 </body>

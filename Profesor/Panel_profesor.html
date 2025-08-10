@@ -8,18 +8,67 @@
 </head>
 <body>
 
-  <header>
-    <h1>Panel del Profesor</h1>
-    <p>Bienvenido, Profesor. ¿Qué desea hacer hoy?</p>
+  <header class="site-header">
+    <div class="container">
+      <h1>Panel del Profesor</h1>
+      <p class="subtitle">Bienvenido, Profesor. ¿Qué desea hacer hoy?</p>
+    </div>
   </header>
 
-<div class="panel-botones">
-  <a href="crear_examen.html" class="boton azul">📄 Crear Examen</a>
-  <a href="Ver_examenes.html" class="boton azul">📚 Ver / Editar Exámenes</a>
-  <a href="ver_resultados.html" class="boton azul">📊 Ver Resultados</a>
-  <a href="index.html" class="boton rojo">🚪 Cerrar Sesión</a>
-</div>
+  <main class="container">
+    <section class="panel-botones" aria-label="Panel de acciones del profesor">
+      <!-- Botón 1 -->
+      <a href="crear_examen.html" class="boton boton-azul" aria-label="Crear examen">
+        <span class="btn-media" aria-hidden="true">
+          <!-- SVG: documento -->
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="3" width="12" height="18" rx="2" fill="#ffffff" />
+            <path d="M16 3v5h5" stroke="#2a9df4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7 8h6M7 12h6M7 16h6" stroke="#2a9df4" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="btn-text">Crear Examen</span>
+      </a>
 
+      <!-- Botón 2 -->
+      <a href="Ver_examenes.html" class="boton boton-azul" aria-label="Ver o editar exámenes">
+        <span class="btn-media" aria-hidden="true">
+          <!-- SVG: libro -->
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H19" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 6v13a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2V6" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="btn-text">Ver / Editar Exámenes</span>
+      </a>
+
+      <!-- Botón 3 -->
+      <a href="ver_resultados.html" class="boton boton-azul" aria-label="Ver resultados">
+        <span class="btn-media" aria-hidden="true">
+          <!-- SVG: gráfica -->
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="3" height="16" rx="1" fill="#ffffff"/>
+            <rect x="10.5" y="9" width="3" height="11" rx="1" fill="#ffffff"/>
+            <rect x="17" y="13" width="3" height="7" rx="1" fill="#ffffff"/>
+          </svg>
+        </span>
+        <span class="btn-text">Ver Resultados</span>
+      </a>
+
+      <!-- Botón 4 -->
+      <a href="http://127.0.0.1:5500/web/Pagin.html" class="boton boton-rojo" aria-label="Cerrar sesión">
+        <span class="btn-media" aria-hidden="true">
+          <!-- SVG: salida/puerta -->
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="4" width="12" height="16" rx="2" stroke="#fff" stroke-width="1.2" fill="#fff"/>
+            <path d="M21 12H11" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 9l3 3-3 3" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="btn-text">Cerrar Sesión</span>
+      </a>
+    </section>
+  </main>
 
 </body>
 </html>

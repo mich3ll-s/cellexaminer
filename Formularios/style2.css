@@ -55,3 +55,16 @@ select {
 .boton:hover {
   background-color: #218838;
 }
+.flecha-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 16px;
+    text-decoration: none;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.flecha-volver:hover {
+    color: #28a745; /* Verde al pasar el mouse */
+}

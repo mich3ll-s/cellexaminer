@@ -1,0 +1,79 @@
+
+        :root {
+            --bg: #f4f7f8;
+            --header: #2f4a57;
+            --accent: #2a9df4;
+            --accent-dark: #2387d1;
+            --danger: #e74c3c;
+            --white: #ffffff;
+            --text: #263238;
+            --card-shadow: 0 6px 18px rgba(38, 50, 56, 0.06);
+            --radius: 10px;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .seccion {
+            max-width: 900px;
+            margin: 40px auto;
+            background: var(--white);
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--header);
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 16px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        tr:hover {
+            background: #eef6ff;
+        }
+
+        .volver {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .volver-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: var(--accent);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+            transition: background 0.2s ease;
+        }
+
+        .volver-btn:hover {
+            background: var(--accent-dark);
+        }
+ 

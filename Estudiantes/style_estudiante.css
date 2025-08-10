@@ -1,86 +1,123 @@
-body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f4f7f9;
-  margin: 0;
-  padding: 0;
+:root{
+  --bg:#f4f7f8;
+  --header:#2f4a57;
+  --accent:#2a9df4;
+  --accent-dark:#2387d1;
+  --danger:#e74c3c;
+  --white:#ffffff;
+  --text:#263238;
+  --card-shadow: 0 6px 18px rgba(38,50,56,0.06);
+  --gap:18px;
+  --radius:10px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
 }
 
-.encabezado-azul {
-  background-color: #2c3e50;
-  color: white;
-  text-align: center;
-  padding: 40px 20px;
+/* Layout */
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
 }
 
-.contenedor-principal {
-  max-width: 900px;
-  margin: 30px auto;
-  background: white;
-  padding: 30px;
-  border-radius: 10px;
-  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+.container{
+  max-width:1000px;
+  margin:0 auto;
+  padding:0 20px;
 }
 
-.seccion {
-  margin-bottom: 30px;
+/* Header / Hero */
+.site-header{
+  background:linear-gradient(180deg, var(--header), #324e57);
+  color:var(--white);
+  padding:30px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.site-header .container{
+  text-align:center;
+}
+.site-header h1{
+  margin:0;
+  font-size:30px;
+  letter-spacing:0.2px;
+}
+.site-header .subtitle{
+  margin:6px 0 0;
+  opacity:0.9;
 }
 
-.seccion h2 {
-  color: #3498db;
-  border-bottom: 2px solid #ccc;
-  padding-bottom: 5px;
+.panel-botones{
+  display: flex;
+  gap: var(--gap);
+  justify-content: flex-start;
+  align-items: flex-start;
+  margin: 40px 0;
+  flex-wrap: nowrap; /* evita que bajen a otra fila */
+  padding-bottom: 10px;
+}
+.panel-botones::-webkit-scrollbar{
+  height: 8px;
 }
 
-ul {
-  list-style: none;
-  padding: 0;
+.panel-botones::-webkit-scrollbar-thumb{
+  background: rgba(0,0,0,0.2);
+  border-radius: 4px;
 }
 
-ul li {
-  margin-bottom: 10px;
-  font-size: 16px;
+.boton{
+  flex: 0 0 auto; /* evita que se estiren o encojan */
 }
 
-a {
-  color: #2980b9;
-  text-decoration: none;
-  font-weight: bold;
+
+
+/* Botones estilo tarjeta */
+.boton{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  color:var(--white);
+  width:220px;
+  padding:18px;
+  border-radius:12px;
+  box-shadow:var(--card-shadow);
+  transition:transform .16s ease, box-shadow .16s ease;
+  text-align:center;
+  gap:10px;
+}
+.boton:hover{ transform:translateY(-6px); box-shadow: 0 12px 30px rgba(38,50,56,0.12); }
+
+/* colores */
+.boton-azul{ background: linear-gradient(180deg,var(--accent),var(--accent-dark)); }
+.boton-rojo{ background: linear-gradient(180deg,var(--danger), #d44132); }
+
+/* imagen / icono dentro del botón */
+.btn-media{
+  width:64px;
+  height:64px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: rgba(255,255,255,0.12);
+  border-radius:12px;
+  padding:6px;
+  box-sizing:border-box;
 }
 
-a:hover {
-  text-decoration: underline;
+/* texto del botón */
+.btn-text{
+  font-weight:600;
+  font-size:15px;
+  line-height:1;
 }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 10px;
-}
+.btn-img{ width:48px; height:48px; object-fit:cover; border-radius:8px; }
 
-th, td {
-  border: 1px solid #ddd;
-  padding: 10px;
-  text-align: center;
-}
-
-th {
-  background-color: #3498db;
-  color: white;
-}
-
-.volver {
-  text-align: center;
-  margin-top: 20px;
-}
-
-.boton {
-  text-decoration: none;
-  background-color: #e67e22;
-  color: white;
-  padding: 10px 20px;
-  border-radius: 6px;
-}
-
-.boton:hover {
-  background-color: #d35400;
+/* Responsive: en móviles colocarlos en columna si el ancho es muy pequeño */
+@media (max-width:700px){
+  .panel-botones{ gap:14px; justify-content:center; }
+  .boton{ width:170px; padding:14px; }
+  .btn-media{ width:56px; height:56px; }
 }
